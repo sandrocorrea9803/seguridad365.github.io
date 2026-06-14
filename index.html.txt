@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguridad 365 - Soluciones Integrales de Seguridad</title>
+    
+    <!-- Recursos externos corregidos, con integridad y manejo de errores -->
+    <script 
+        src="https://cdn.tailwindcss.com/3.4.17"
+        integrity="sha256-SEU_HASH_CORRESPONDIENTE_A_LA_VERSION_3.4.17"
+        crossorigin="anonymous"
+        onerror="alert('Error: No se pudo cargar el diseño. Recarga la página.')"
+        defer
+    ></script>
+    <script 
+        src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"
+        integrity="sha256-SEU_HASH_CORRESPONDIENTE_A_LA_VERSION_0.263.0"
+        crossorigin="anonymous"
+        onerror="alert('Error: No se pudieron cargar los iconos.')"
+        defer
+    ></script>
+
+    <!-- Estilos unificados y limpios -->
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: sans-serif;
+        }
+        
+        body {
+            background: #ffffff;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 35%, #1f3a7a 65%, #1a2a4a 100%);
+        }
+        
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0,0,0,0.05);
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .service-card.expanded {
+            grid-column: 1 / -1;
+        }
+
+        .service-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+        }
+
+        .service-icon {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            background: white;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .service-icon i, .service-icon svg {
+            width: 28px;
+            height: 28px;
+            color: #3b82f6;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .service-title-section {
+            flex: 1;
+        }
+
+        .service-title-section h3 {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .service-toggle-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: #64748b;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .service-card.expanded .service-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .service-details {
+            display: none;
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .service-card.expanded .service-details {
+            display: block;
+        }
+
+        .service-description {
+            color: #475569;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .service-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: #f1f5f9;
+            border-radius: 0.5rem;
+        }
+
+        .feature-check {
+            color: #22c55e;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .feature-text {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+        
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        
+        .hero-animation {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .icon-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(29, 78, 216, 0.1) 100%);
+            border: 2px solid rgba(59, 130, 246, 0.2);
+        }
+
+        section {
+            scroll-margin-top: 80px;
+        }
+
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+    <style>@view-transition { navigation: auto; }</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="bg-white sticky top-0 z-50 shadow-2xl border-b-4 border-gray-200" role="banner">
+    <nav class="container mx-auto px-6 py-0" aria-label="Navegación principal">
+        <div class="flex items-center justify-between" style="height: 200px;">
+            <div class="flex items-center gap-4">
+                <img 
+                    id="headerLogo" 
+                    src="https://i.ibb.co/Q77RRdZH/OJOSINFONDO.png" 
+                    alt="Logo de Seguridad 365 - Protección integral" 
+                    class="h-full object-contain bg-transparent" 
+                    style="height: 80px; display: block;" 
+                    loading="lazy"
+                    onerror="this.style.background='transparent'; this.alt='Logo no disponible - Seguridad 365'"
+                >
+                <div class="flex items-center gap-2">
+                    <div class="text-4xl font-black text-shadow" style="letter-spacing: -0.05em; color: #001a66;">SEGURIDAD</div>
+                    <div class="text-4xl font-black text-shadow" style="letter-spacing: -0.05em; color: #FF4444;">365</div>
+                </div>
+            </div>
+            <div class="hidden md:flex space-x-10">
+                <a href="#inicio" class="text-gray-700 hover:text-blue-600 transition-colors font-semibold text-base" aria-label="Ir a sección de inicio">Inicio</a>
+                <a href="#servicios" class="text-gray-700 hover:text-blue-600 transition-colors font-semibold text-base" aria-label="Ver nuestros servicios">Servicios</a>
+                <a href="#nosotros" class="text-gray-700 hover:text-blue-600 transition-colors font-semibold text-base" aria-label="Conocer más sobre nosotros">Nosotros</a>
+                <a href="#trabaja-con-nosotros" class="text-gray-700 hover:text-blue-600 transition-colors font-semibold text-base" aria-label="Ver oportunidades laborales">Trabaja con Nosotros</a>
+                <a href="#contacto" class="text-gray-700 hover:text-blue-600 transition-colors font-semibold text-base" aria-label="Ir a sección de contacto">Contacto</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section id="inicio" class="gradient-bg text-white py-24" aria-labelledby="titulo-inicio">
+    <div class="container mx-auto px-6 hero-animation">
+        <div class="text-center mb-16">
+            <h2 id="titulo-inicio" class="text-6xl font-bold mb-6 drop-shadow-2xl">Protegemos lo que más Valoras</h2>
+            <p class="text-2xl mb-10 max-w-3xl mx-auto leading-relaxed">Soluciones integrales de seguridad las 24 horas del día, los 365 días del año. Tu tranquilidad es nuestra prioridad.</p>
+            <a 
+                href="https://wa.me/59891480786?text=Hola!%20Me%20interesa%20conocer%20mas%20sobre%20los%20servicios%20de%20Seguridad%20365.%20Podrian%20brindarme%20informacion?" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-5 px-10 rounded-full text-xl transition-all transform hover:scale-105 inline-block shadow-2xl"
+                aria-label="Solicitar cotización por WhatsApp"
+            >
+                💬 Solicitar Cotización
+            </a>
+        </div>
+        <div class="grid md:grid-cols-2 gap-12 items-center mt-16 pt-8 border-t border-white border-opacity-20">
+            <div>
+                <h3 class="text-4xl font-bold mb-6">Sobre Nosotros</h3>
+                <p class="text-xl leading-relaxed text-blue-100 mb-4">Con más de 10 años de experiencia en el sector, Seguridad 365 se ha consolidado como líder en soluciones integrales de seguridad. Nuestro compromiso es proteger lo que más valoras: tu hogar, tu negocio y tu tranquilidad.</p>
+                <p class="text-xl leading-relaxed text-blue-100">Contamos con un equipo de técnicos certificados y especializados que trabajan 24/7 para brindarte la mejor protección. Confiamos en la tecnología de vanguardia y en el servicio personalizado como pilares de nuestro éxito.</p>
+            </div>
+            <div class="bg-white bg-opacity-10 rounded-2xl p-12 backdrop-blur-sm">
+                <div class="grid grid-cols-2 gap-6" role="list">
+                    <div class="text-center" role="listitem">
+                        <h4 class="text-5xl font-black mb-2">+1000</h4>
+                        <p class="text-lg text-blue-100">Clientes Satisfechos</p>
+                    </div>
+                    <div class="text-center" role="listitem">
+                        <h4 class="text-5xl font-black mb-2">10+</h4>
+                        <p class="text-lg text-blue-100">Años Experiencia</p>
+                    </div>
+                    <div class="text-center" role="listitem">
+                        <h4 class="text-5xl font-black mb-2">24/7</h4>
+                        <p class="text-lg text-blue-100">Monitoreo</p>
+                    </div>
+                    <div class="text-center" role="listitem">
+                        <h4 class="text-5xl font-black mb-2">100%</h4>
+                        <p class="text-lg text-blue-100">Garantizado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="servicios" class="py-24 bg-white" aria-labelledby="titulo-servicios">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-20">
+            <h2 id="titulo-servicios" class="text-5xl font-bold text-gray-900 mb-4">Nuestros Servicios</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-red-600 mx-auto mb-6" aria-hidden="true"></div>
+            <p class="text-2xl text-gray-600">Protección integral con tecnología de vanguardia</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" role="list">
+            
+            <!-- Cámaras -->
+            <a 
+                href="https://wa.me/59891480786?text=Hola!%20Me%20interesa%20conocer%20m%C3%A1s%20sobre%20el%20servicio%20de%20C%C3%A1maras%20de%20Seguridad." 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="group bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 hover:shadow-xl transition-all duration-300 border border-blue-200 text-center cursor-pointer hover:scale-105"
+                role="listitem"
+                aria-label="Consultar servicio de cámaras de seguridad"
+            >
+                <div class="text-6xl mb-4">
+                    <i data-lucide="video" aria-hidden="true"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-2">Cámaras de Seguridad</h3>
+                <p class="text-gray-700">Videovigilancia HD con visión nocturna y acceso remoto 24/7</p>
+                <div class="mt-4 text-blue-600 font-bold">Consultar →</div>
+            </a>
+
+            <!-- Alarmas -->
+            <a 
+                href="https://wa.me/59891480786?text=Hola!%20Me%20interesa%20conocer%20m%C3%A1s%20sobre%20el%20servicio%20de%20Sistemas%20de%20Alarmas." 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="group bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-8 hover:shadow-xl transition-all duration-300 border border-red-200 text-center cursor-pointer hover:scale-105"
+                role="listitem"
+                aria-label="Consultar servicio de sistemas de alarma"
+            >
+                <div class="text-6xl mb-4">
+                    <i data-lucide="bell-ring" aria-hidden="true"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-2">Sistemas de Alarmas</h3>
+                <p class="text-gray-700">Sensores inalámbricos y alertas instantáneas 24/7</p>
+                <div class="mt-4 text-red-600 font-bold">Consultar →</div>
+            </a>
+
+            <!-- Portería -->
+            <a 
+                href="https://wa.me/59891480786?text=Hola!%20Me%20interesa%20conocer%20m%C3%A1s%20sobre%20el%20servicio%20de%20Porter%C3%ADa%20Remota." 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="group bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 hover:shadow-xl transition-all duration-300 border border-purple-200 text-center cursor-pointer hover:scale-105"
+                role="listitem"
+                aria-label="Consultar servicio de portería remota"
+            >
+                <div class="text-6xl mb-4">
+                    <i data-lucide="monitor" aria-hidden="true"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-2">Portería Remota</h3>
+                <p class="text-gray-700">Videoportero inteligente con control remoto total</p>
+                <div class="mt-4 text-purple-600 font-bold">Consultar →</div>
+            </a>
+
+            <!-- Redes -->
+            <a 
+                href="https://wa.me/59891480786?text=Hola!%20Me%20interesa%20conocer%20m%C3%A1s%20sobre%20el%20servicio%20de%20Redes%20de%20Internet." 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="group bg-gradient-to-br from-cyan-50 to-cyan-100 rounded-2xl p-8 hover:shadow-xl transition-all duration-300 border border-cyan-200 text-center cursor-pointer hover:scale-105"
+                role="listitem"
+                aria-label="Consultar servicio de redes de internet"
+            >
+                <div class="text-6xl mb-4">
+                    <i data-lucide="wifi" aria-hidden="true"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-2">Redes de Internet</h3>
+                <p class="text-gray-700">Redes empresariales seguras y soporte 24/7</p>
+                <div class="mt-4 text-cyan-600 font-bold">Consultar →</div>
+            </a>
+
+            <!-- Rondas -->
+            <a 
+                href="https://wa.me/59891480786?text=Hola!%20Me%20interesa%20conocer%20m%C3%A1s%20sobre%20el%20servicio%20de%20Rondas%20Activas." 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="group bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-8 hover:shadow-xl transition-all duration-300 border border-green-200 text-center cursor-pointer hover:scale-105"
+                role="listitem"
+                aria-label="Consultar servicio de rondas activas"
+            >
+                <div class="text-6xl mb-4">
+                    <i data-lucide="car" aria-hidden="true"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-2">Rondas Activas</h3>
+                <p class="text-gray-700">Patrullaje continuo con personal certificado</p>
+                <div class="mt-4 text-green-600 font-bold">Consultar →</div>
+            </a>
+
+            <!-- Monitoreo -->
+            <a 
+                href="https://wa.me/59891480786?text=Hola!%20Me%20interesa%20conocer%20m%C3%A1s%20sobre%20el%20servicio%20de%20Monitoreo%2024-7." 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="group bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl p-8 hover:shadow-xl transition-all duration-300 border border-amber-200 text-center cursor-pointer hover:scale-105"
+                role="listitem"
+                aria-label="Consultar servicio de monitoreo 24 horas"
+            >
+                <div class="text-6xl mb-4">
+                    <i data-lucide="satellite" aria-hidden="true"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-2">Monitoreo 24/7</h3>
+                <p class="text-gray-700">Centro profesional con respuesta móvil inmediata</p>
+                <div class="mt-4 text-amber-600 font-bold">Consultar →</div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="nosotros" class="py-24 bg-gray-50" aria-labelledby="titulo-nosotros">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-20">
+            <h2 id="titulo-nosotros" class="text-5xl font-bold text-gray-900 mb-4">¿Por qué elegir Seguridad 365?</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-red-600 mx-auto mb-6" aria-hidden="true"></div>
+            <p class="text-2xl text-gray-600">Somos líderes en soluciones de seguridad integral</p>
+        </div>
+        <div class="max-w-4xl mx-auto">
+            <p class="text-xl text-gray-700 mb-8 leading-relaxed">Con más de 10 años de experiencia en el sector, Seguridad 365 se ha consolidado como líder en soluciones de seguridad integral. Nuestro compromiso es brindar tranquilidad y protección a nuestros clientes con la más alta calidad.</p>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-12" role="list">
+                <div class="flex items-center space-x-4 bg-white p-6 rounded-xl shadow-md" role="listitem">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded-full flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <span class="text-white text-xl">✓</span>
+                    </div>
+                    <span class="text-gray-800 text-lg font-medium">Técnicos certificados y especializados</span>
+                </div>
+                <div class="flex items-center space-x-4 bg-white p-6 rounded-xl shadow-md" role="listitem">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded-full flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <span class="text-white text-xl">✓</span>
+                    </div>
+                    <span class="text-gray-800 text-lg font-medium">Garantía en todos nuestros servicios</span>
+                </div>
+                <div class="flex items-center space-x-4 bg-white p-6 rounded-xl shadow-md" role="listitem">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded-full flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <span class="text-white text-xl">✓</span>
+                    </div>
+                    <span class="text-gray-800 text-lg font-medium">Soporte técnico 24/7</span>
+                </div>
+                <div class="flex items-center space-x-4 bg-white p-6 rounded-xl shadow-md" role="listitem">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded-full flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                        <span class="text-white text-xl">✓</span>
+                    </div>
+                    <span class="text-gray-800 text-lg font-medium">Precios competitivos y transparentes</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-6" role="list">
+                <div class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl p-8 text-white text-center shadow-lg" role="listitem">
+                    <h4 class="text-4xl font-black mb-2">+1000</h4>
+                    <p class="text-sm">Clientes Satisfechos</p>
+                </div>
+                <div class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl p-8 text-white text-center shadow-lg" role="listitem">
+                    <h4 class="text-4xl font-black mb-2">10+</h4>
+                    <p class="text-sm">Años Experiencia</p>
+                </div>
+                <div class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl p-8 text-white text-center shadow-lg" role="listitem">
+                    <h4 class="text-4xl font-black mb-2">24/7</h4>
+                    <p class="text-sm">Monitoreo Continuo</p>
+                </div>
+                <div class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl p-8 text-white text-center shadow-lg" role="listitem">
+                    <h4 class="text-4xl font-black mb-2">100%</h4>
+                    <p class="text-sm">Garantizado</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Careers Section -->
+<section id="trabaja-con-nosotros" class="py-24 bg-white" aria-labelledby="titulo-trabaja">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-20">
+            <h2 id="titulo-trabaja" class="text-5xl font-bold text-gray-900 mb-4">Trabaja con Nosotros</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-red-600 mx-auto mb-6" aria-hidden="true"></div>
+            <p class="text-2xl text-gray-600">¿Te gustaría ser parte de nuestro equipo de expertos?</p>
+        </div>
+        <div class="max-w-2xl mx-auto bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-12 shadow-xl">
+            <form id="careerForm" class="space-y-6" aria-label="Formulario de postulación laboral">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="candidateName" class="block text-sm font-semibold text-gray-700 mb-2">Nombre Completo *</label>
+                        <input 
+                            type="text" 
+                            id="candidateName" 
+                            class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 text-gray-800 focus:outline-none focus:border-blue-600 transition-colors" 
+                            placeholder="Tu nombre" 
+                            required
+                            aria-required="true"
+                        >
+                    </div>
+                    <div>
+                        <label for="candidatePhone" class="block text-sm font-semibold text-gray-700 mb-2">Número de Teléfono *</label>
+                        <input 
+                            type="tel" 
+                            id="candidatePhone" 
+                            class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 text-gray-800 focus:outline-none focus:border-blue-600 transition-colors" 
+                            placeholder="Ej: 091 480 786" 
+                            required
+                            aria-required="true"
+                            pattern="[0-9\s+]+"
+                            title="Solo números y espacios"
+                        >
+                    </div>
+                </div>
+                <div>
+                    <label for="candidateEmail" class="block text-sm font-semibold text-gray-700 mb-2">Email *</label>
+                    <input 
+                        type="email" 
+                        id="candidateEmail" 
+                        class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 text-gray-800 focus:outline-none focus:border-blue-600 transition-colors" 
+                        placeholder="tu@email.com" 
+                        required
+                        aria-required="true"
+                    >
+                </div>
+                <div>
+                    <label for="candidatePosition" class="block text-sm font-semibold text-gray-700 mb-2">Posición de Interés</label>
+                    <input 
+                        type="text" 
+                        id="candidatePosition" 
+                        class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 text-gray-800 focus:outline-none focus:border-blue-600 transition-colors" 
+                        placeholder="Ej: Técnico de Seguridad, Instalador, etc."
+                    >
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-4">Adjuntar CV (PDF o TXT) *</label>
+                    <div 
+                        class="relative border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-600 transition-colors cursor-pointer" 
+                        id="dropZone"
+                        role="button"
+                        aria-label="Arrastra tu archivo o haz clic para seleccionar CV"
+                        tabindex="0"
+                    >
+                        <input 
+                            type="file" 
+                            id="cvFile" 
+                            accept=".pdf,.txt,.doc,.docx" 
+                            class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
+                            required
+                            aria-required="true"
+                        >
+                        <div id="fileIcon" class="text-5xl mb-3" aria-hidden="true">📄</div>
+                        <p class="text-gray-700 font-semibold mb-1">Arrastra tu archivo aquí o haz clic para seleccionar</p>
+                        <p class="text-gray-500 text-sm">Formatos aceptados: PDF, TXT, DOC, DOCX (máx 5MB)</p>
+                        <p id="fileName" class="text-blue-600 font-semibold mt-3 text-sm"></p>
+                    </div>
+                </div>
+                <button 
+                    type="submit" 
+                    id="submitCareer" 
+                    class="w-full bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white font-bold py-4 rounded-lg transition-all transform hover:scale-105 text-lg shadow-lg"
+                    aria-label="Enviar postulación"
+                >
+                    📤 Enviar Candidatura
+                </button>
+                <p id="formMessage" class="text-center text-sm hidden" role="alert"></p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contacto" class="py-24 gradient-bg text-white" aria-labelledby="titulo-contacto">
+    <div class="container mx-auto px-6 text-center">
+        <h2 id="titulo-contacto" class="text-5xl font-bold mb-8 drop-shadow-lg">¿Listo para Proteger tu Hogar o Negocio?</h2>
+        <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-red-500 mx-auto mb-8" aria-hidden="true"></div>
+        <p class="text-2xl mb-12 max-w-3xl mx-auto leading-relaxed">Contáctanos ahora y recibe una cotización personalizada sin compromiso. Nuestros expertos te asesorarán en la mejor solución para tus necesidades.</p>
+        
+        <div class="flex flex-wrap justify-center gap-12 mb-16">
+            <div class="flex items-center gap-3 bg-white bg-opacity-10 px-6 py-3 rounded-full" aria-hidden="true">
+                <span class="text-3xl">⏰</span>
+                <span class="text-xl font-semibold">Atención 24/7</span>
+            </div>
+            <div class="flex items-center gap-3 bg-white bg-opacity-10 px-6 py-3 rounded-full" aria-hidden="true">
+                <span class="text-3xl">🚀</span>
+                <span class="text-xl font-semibold">Respuesta Inmediata</span>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-10 mb-16" role="list">
+            <a 
+                href="tel:+598091480786" 
+                class="bg-white bg-opacity-15 rounded-2xl p-8 block hover:bg-opacity-25 transition-all transform hover:scale-105 shadow-xl"
+                role="listitem"
+                aria-label="Llamar por teléfono al 091 480 786"
+            >
+                <div class="text-5xl mb-6" aria-hidden="true">📞</div>
+                <h3 class="text-2xl font-bold mb-3">Llámanos</h3>
+                <p class="text-xl mb-2">091 480 786</p>
+                <p class="text-sm opacity-80">Atención inmediata</p>
+            </a>
+
+            <a 
+                href="https://wa.me/59891480786?text=Hola!%20Me%20interesa%20conocer%20mas%20sobre%20los%20servicios%20de%20Seguridad%20365.%20Podrian%20brindarme%20informacion?" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="bg-white bg-opacity-15 rounded-2xl p-8 block hover:bg-opacity-25 transition-all transform hover:scale-105 shadow-xl"
+                role="listitem"
+                aria-label="Contactar por WhatsApp al 091 480 786"
+            >
+                <div class="text-5xl mb-6" aria-hidden="true">💬</div>
+                <h3 class="text-2xl font-bold mb-3">WhatsApp</h3>
+                <p class="text-xl mb-2">091 480 786</p>
+                <p class="text-sm opacity-80">Respuesta rápida</p>
+            </a>
+
+            <a 
+                href="mailto:administracion@seguridad365.uy?subject=Consulta%20Seguridad%20365&amp;body=Hola,%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Seguridad%20365." 
+                class="bg-white bg-opacity-15 rounded-2xl p-8 block hover:bg-opacity-25 transition-all transform hover:scale-105 shadow-xl"
+                role="listitem"
+                aria-label="Enviar correo electrónico a administracion@seguridad365.uy"
+            >
+                <div class="text-5xl mb-6" aria-hidden="true">✉️</div>
+                <h3 class="text-2xl font-bold mb-3">Email</h3>
+                <p class="text-xl mb-2">administracion@seguridad365.uy</p>
+                <p class="text-sm opacity-80">Cotizaciones detalladas</p>
+            </a>
+        </div>
+
+        <a 
+            href="https://wa.me/59891480786?text=Hola!%20Me%20interesa%20conocer%20mas%20sobre%20los%20servicios%20de%20Seguridad%20365.%20Podrian%20brindarme%20informacion?" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-6 px-14 rounded-full text-2xl transition-all transform hover:scale-105 shadow-2xl inline-block"
+            aria-label="Chatear ahora por WhatsApp"
+        >
+            💬 Chatear por WhatsApp
+        </a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-white text-gray-800 py-16 border-t-4 border-blue-600" role="contentinfo">
+    <div class="container mx-auto px-6">
+        <div class="grid md:grid-cols-3 gap-12">
+            <div>
+                <div class="flex items-center space-x-4 mb-6">
+                    <img 
+                        id="footerLogo" 
+                        src="https://i.ibb.co/Q77RRdZH/OJOSINFONDO.png" 
+                        alt="Logo de Seguridad 365" 
+                        style="height: 80px; width: auto; object-fit: contain; display: block;" 
+                        loading="lazy"
+                        onerror="this.style.background='transparent'; this.alt='Logo no disponible'"
+                    >
+                    <div class="flex items-baseline space-x-1">
+                        <h3 class="text-2xl font-bold tracking-wide" style="font-family: 'Arial Black', sans-serif; color: #001a66;">SEGURIDAD</h3>
+                        <span class="text-2xl font-bold" style="font-family: 'Arial Black', sans-serif; color: #FF4444;">365</span>
+                    </div>
+                </div>
+                <p class="text-gray-600 text-lg leading-relaxed">Protegiendo lo que más valoras, todos los días del año.</p>
+            </div>
+
+            <div>
+                <h4 class="text-2xl font-bold mb-6 text-gray-800">Servicios</h4>
+                <ul class="space-y-3 text-gray-700 text-lg" aria-label="Lista de servicios">
+                    <li>• Cámaras de Seguridad</li>
+                    <li>• Sistemas de Alarmas</li>
+                    <li>• Portería Remota</li>
+                    <li>• Redes de Internet</li>
+                    <li>• Rondas Activas</li>
+                    <li>• Monitoreo 24/7</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-2xl font-bold mb-6 text-gray-800">Contacto</h4>
+                <div class="space-y-4 text-gray-700 text-lg" aria-label="Datos de contacto">
+                    <p class="flex items-center">
+                        <span class="mr-3" aria-hidden="true">📍</span> 
+                        Garzón entre Río Yi y Río Olimar
+                    </p>
+                    <p class="flex items-center">
+                        <span class="mr-3" aria-hidden="true">📧</span> 
+                        administracion@seguridad365.uy
+                    </p>
+                    <p class="flex items-center">
+                        <span class="mr-3" aria-hidden="true">📞</span> 
+                        091 480 786
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-300 mt-12 pt-8 text-center text-gray-600 text-lg">
+            <p>© 2024 Seguridad 365. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Floating WhatsApp Button -->
+<div class="floating-whatsapp">
+    <a 
+        id="floatingWhatsApp" 
+        href="https://wa.me/59891480786?text=Hola!%20Me%20gustaría%20comunicarme%20con%20Seguridad%20365." 
+        target="_blank" 
+        rel="noopener noreferrer" 
+        class="bg-gradient-to-br from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white p-4 rounded-full shadow-2xl transition-all flex items-center gap-2 hover:scale-110"
+        aria-label="Abrir WhatsApp para consultar"
+    >
+        <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.106"/>
+        </svg>
+        <span class="font-bold text-sm">Hola</span>
+    </a>
+</div>
+
+<!-- Panel de Edición - Seguridad mejorada: contraseña NO visible, acceso solo para uso interno -->
+<div id="passwordModal" class="fixed inset-0 bg-black bg-opacity-60 hidden z-50 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
+    <div class="bg-white rounded-2xl p-8 w-96 shadow-2xl">
+        <h3 id="titulo-modal" class="text-2xl font-bold text-gray-900 mb-2">🔐 Panel de Edición</h3>
+        <p class="text-gray-600 mb-6">Ingresa la contraseña para acceder</p>
+        <div class="space-y-4">
+            <div>
+                <label for="passwordInput" class="sr-only">Contraseña</label>
+                <input 
+                    type="password" 
+                    id="passwordInput" 
+                    class="w-full border-2 border-gray-300 rounded-lg px-4 py-2 text-gray-800 focus:outline-none focus:border-blue-600" 
+                    placeholder="Contraseña"
+                    aria-required="true"
+                >
+            </div>
+            <p id="passwordError" class="text-red-600 text-sm hidden" role="alert">❌ Contraseña incorrecta</p>
+            <div class="flex gap-3">
+                <button id="passwordSubmit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded-lg transition-colors">Acceder</button>
+                <button id="passwordCancel" type="button" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 rounded-lg transition-colors">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<button 
+    id="editToggle" 
+    class="fixed bottom-32 right-8 z-40 transition-all opacity-0 hover:opacity-100 pointer-events-none" 
+    title="Panel de Edición" 
+    style="display: none;"
+    aria-label="Abrir panel de edición"
+>
+    <div class="bg-purple-600 hover:bg-purple-700 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-all">
+        <i data-l
